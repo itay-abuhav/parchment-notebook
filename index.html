@@ -1366,6 +1366,358 @@
   }
   .paste-detect .dismiss:hover { background: rgba(255,255,255,0.1); color: #fff; }
 
+  /* ========== VIEW TOGGLE ========== */
+  .view-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+  }
+  .view-toggle button {
+    width: 28px;
+    height: 26px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: background 0.12s, color 0.12s;
+  }
+  .view-toggle button.active {
+    background: var(--bg-warm);
+    color: var(--ink);
+  }
+  .view-toggle button:hover { color: var(--ink-2); }
+  .view-toggle svg { width: 14px; height: 14px; }
+
+  /* ========== LIST (COMPACT) VIEW ========== */
+  .notes-rows {
+    padding: 0 40px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 40px 60px;
+  }
+  .note-row {
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 24px 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.12s;
+    position: relative;
+  }
+  .note-row:hover { background: var(--bg-warm); }
+  .note-row .pin-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  .note-row .pin-slot svg { width: 12px; height: 12px; }
+  .note-row .row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .note-row .row-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .note-row .row-title.empty { color: var(--muted-2); font-style: italic; }
+  .note-row .row-snippet {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .note-row .row-tags {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .note-row .row-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* ========== PIN BUTTON ========== */
+  .note-card .pin-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-2);
+    opacity: 0;
+    transition: opacity 0.12s, color 0.12s, background 0.12s;
+  }
+  .note-card:hover .pin-btn { opacity: 0.6; }
+  .note-card .pin-btn:hover { opacity: 1; color: var(--accent-deep); background: var(--surface-2); }
+  .note-card .pin-btn.pinned,
+  .note-card.pinned .pin-btn {
+    opacity: 1;
+    color: var(--accent);
+  }
+  .note-card .pin-btn svg { width: 12px; height: 12px; }
+  .note-card.pinned {
+    border-color: var(--accent-soft);
+    background: linear-gradient(to bottom, var(--accent-soft-2) 0%, var(--surface) 40%);
+  }
+
+  /* Progress bar for tasks */
+  .task-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .task-progress .bar {
+    width: 28px;
+    height: 3px;
+    background: var(--border-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .task-progress .bar-fill {
+    height: 100%;
+    background: var(--success);
+    transition: width 0.2s;
+  }
+  .task-progress.done .bar-fill { background: var(--accent); }
+
+  /* ========== SEARCH CLEAR BUTTON ========== */
+  .search-clear {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    background: var(--surface-2);
+    transition: color 0.12s, background 0.12s;
+    flex-shrink: 0;
+  }
+  .search-clear:hover { color: var(--ink); background: var(--border-soft); }
+  .search-clear.show { display: inline-flex; }
+  .search-clear svg { width: 9px; height: 9px; }
+
+  /* ========== TOUR / ONBOARDING ========== */
+  .tour-wrap {
+    padding: 60px 40px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .tour-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .tour-mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 56px;
+    color: var(--accent-soft);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .tour-header h2 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .tour-header h2 em { font-style: italic; color: var(--accent-deep); }
+  .tour-header p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .tour-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .tour-step {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    align-items: flex-start;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+  .tour-step:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+  .tour-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .tour-step-body { flex: 1; }
+  .tour-step-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .tour-step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .tour-step-desc .kbd {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--bg-warm);
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border-soft);
+    color: var(--ink-2);
+  }
+  .tour-step-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 10px;
+    transition: background 0.12s;
+  }
+  .tour-step-action:hover { background: var(--ink-2); }
+  .tour-step-action svg { width: 12px; height: 12px; }
+  .tour-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 6px;
+  }
+  .tour-footer a { color: var(--accent-deep); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-soft); }
+
+  /* ========== HOVER PREVIEW ========== */
+  .note-preview {
+    position: fixed;
+    z-index: 300;
+    max-width: 340px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-lg);
+    pointer-events: none;
+    animation: chat-in 0.15s ease;
+  }
+  .note-preview .preview-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .note-preview .preview-body {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    max-height: 160px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+  }
+  .note-preview .preview-meta {
+    font-family: var(--mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  /* ========== DRAG TO TAG ========== */
+  .note-card.dragging, .note-row.dragging { opacity: 0.4; }
+  .tag-item.drag-over {
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  /* ========== HASHTAG HIGHLIGHT IN CONTENT ========== */
+  .editor-content .hashtag {
+    color: var(--accent-deep);
+    font-weight: 500;
+    background: var(--accent-soft-2);
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  /* ========== AUTOSAVE INDICATOR ========== */
+  .autosave-indicator {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .autosave-indicator.show { opacity: 1; }
+  .autosave-indicator .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
   /* ========== LOGIN SCREEN ========== */
   .login-screen {
     position: fixed;
@@ -1632,6 +1984,9 @@
       <div class="search">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
         <input type="text" id="searchInput" placeholder="Search or ask anything…" />
+        <button class="search-clear" id="searchClear" title="Clear search">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6"/></svg>
+        </button>
         <button class="search-ai-btn" id="searchAiBtn" title="Ask AI (⌘ + Enter)">
           <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2zM19 14l.75 2.25L22 17l-2.25.75L19 20l-.75-2.25L16 17l2.25-.75L19 14zM5 16l.75 2.25L8 19l-2.25.75L5 22l-.75-2.25L2 19l2.25-.75L5 16z"/></svg>
         </button>
@@ -1926,6 +2281,7 @@ let state = {
   searchQuery: '',
   activeTag: null,
   view: 'list', // 'list' | 'editor' | 'chat'
+  viewMode: 'grid', // 'grid' | 'rows'
 };
 
 let settings = {
@@ -1989,6 +2345,9 @@ function loadSettings() {
     if (raw) {
       const data = JSON.parse(raw);
       Object.assign(settings, data);
+      if (data.viewMode === 'grid' || data.viewMode === 'rows') {
+        state.viewMode = data.viewMode;
+      }
     }
   } catch (e) { /* ignore */ }
 }
@@ -2222,7 +2581,18 @@ function filteredNotes() {
       return title.includes(q) || content.includes(q) || tags.includes(q) || tasks.includes(q);
     });
   }
+  // Sort pinned first, preserving updated-order within each group
+  out = out.slice().sort((a, b) => {
+    if (!!a.pinned === !!b.pinned) return (b.updated || 0) - (a.updated || 0);
+    return a.pinned ? -1 : 1;
+  });
   return out;
+}
+
+function absoluteDate(timestamp) {
+  return new Date(timestamp).toLocaleString(undefined, {
+    dateStyle: 'medium', timeStyle: 'short'
+  });
 }
 
 // ---------- RENDER ----------
@@ -2270,6 +2640,33 @@ function renderSidebar() {
       state.view = 'list';
       render();
     });
+    // Drag-drop: dropping a note onto a tag adds that tag
+    const tagName = el.dataset.tag;
+    if (tagName) {
+      el.addEventListener('dragover', e => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+        el.classList.add('drag-over');
+      });
+      el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+      el.addEventListener('drop', e => {
+        e.preventDefault();
+        el.classList.remove('drag-over');
+        const noteId = e.dataTransfer.getData('text/plain');
+        const note = getNote(noteId);
+        if (!note) return;
+        const tags = note.tags || [];
+        if (tags.some(t => t.toLowerCase() === tagName.toLowerCase())) {
+          toast('Already tagged "' + tagName + '"');
+          return;
+        }
+        note.tags = [...tags, tagName];
+        note.updated = Date.now();
+        persist();
+        toast('Added "' + tagName + '" to note');
+        render();
+      });
+    }
   });
 }
 
@@ -2280,34 +2677,202 @@ function renderList() {
     ? `<em>${escapeHtml(state.activeTag)}</em>`
     : (state.searchQuery ? `Searching <em>"${escapeHtml(state.searchQuery)}"</em>` : 'All <em>notes</em>');
 
+  // First-run: no notes at all → show the interactive tour
+  if (state.notes.length === 0) {
+    main.innerHTML = tourHtml();
+    bindTour();
+    return;
+  }
+
   let body = '';
   if (notes.length === 0) {
     body = `
       <div class="empty-state">
         <div class="empty-state-mark">∅</div>
-        <h3>${state.notes.length === 0 ? 'Begin your first note' : 'Nothing matches'}</h3>
-        <p>${state.notes.length === 0
-          ? 'Press ⌘N to create a note, capture a screenshot, or record a voice memo.'
-          : 'Try another tag or clear your search.'}</p>
+        <h3>Nothing matches</h3>
+        <p>Try another tag or clear your search.</p>
       </div>`;
+  } else if (state.viewMode === 'rows') {
+    body = `<div class="notes-rows">` + notes.map(noteRowHtml).join('') + `</div>`;
   } else {
     body = `<div class="notes-grid">` + notes.map(noteCardHtml).join('') + `</div>`;
   }
 
+  const toggleHtml = `
+    <div class="view-toggle" title="Switch layout">
+      <button class="${state.viewMode === 'grid' ? 'active' : ''}" data-mode="grid" title="Grid view">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <button class="${state.viewMode === 'rows' ? 'active' : ''}" data-mode="rows" title="List view">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round"/><line x1="4" y1="17" x2="20" y2="17" stroke-linecap="round"/></svg>
+      </button>
+    </div>`;
+
   main.innerHTML = `
     <div class="main-header">
       <div class="main-title">${heading}</div>
-      <div class="main-meta">${notes.length} ${notes.length === 1 ? 'item' : 'items'}</div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="main-meta">${notes.length} ${notes.length === 1 ? 'item' : 'items'}</div>
+        ${toggleHtml}
+      </div>
     </div>
     ${body}
   `;
-  main.querySelectorAll('.note-card').forEach(el => {
-    el.addEventListener('click', () => {
+
+  // View toggle handlers
+  main.querySelectorAll('.view-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.viewMode = btn.dataset.mode;
+      persistViewMode();
+      renderList();
+    });
+  });
+
+  // Unified handlers for cards AND rows
+  main.querySelectorAll('[data-id]').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.pin-btn')) return;
       state.activeNoteId = el.dataset.id;
       state.view = 'editor';
       render();
     });
+    // Drag-and-drop to sidebar tag
+    el.setAttribute('draggable', 'true');
+    el.addEventListener('dragstart', ev => {
+      ev.dataTransfer.effectAllowed = 'copy';
+      ev.dataTransfer.setData('text/plain', el.dataset.id);
+      el.classList.add('dragging');
+      hideNotePreview();
+    });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
   });
+
+  // Pin toggle handlers
+  main.querySelectorAll('.pin-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = btn.closest('[data-id]').dataset.id;
+      togglePin(id);
+    });
+  });
+
+  // Hover preview (grid view only)
+  if (state.viewMode === 'grid') {
+    main.querySelectorAll('.note-card').forEach(card => {
+      let hoverTimer;
+      card.addEventListener('mouseenter', e => {
+        hoverTimer = setTimeout(() => showNotePreview(card.dataset.id, e), 450);
+      });
+      card.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimer);
+        hideNotePreview();
+      });
+    });
+  }
+}
+
+// ---------- TOUR (first run) ----------
+function tourHtml() {
+  return `
+    <div class="tour-wrap">
+      <div class="tour-header">
+        <div class="tour-mark">∅</div>
+        <h2>Welcome to <em>Parchment</em></h2>
+        <p>Your notes, your way. Here are three ways to begin — pick any one.</p>
+      </div>
+      <div class="tour-steps">
+        <div class="tour-step" data-action="new-note">
+          <div class="tour-step-num">1</div>
+          <div class="tour-step-body">
+            <div class="tour-step-title">Write something</div>
+            <div class="tour-step-desc">A fleeting thought, a plan, a list. Press <span class="kbd">⌘N</span> or click below — tags appear from what you write.</div>
+            <button class="tour-step-action" data-action="new-note">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Start a new note
+            </button>
+          </div>
+        </div>
+        <div class="tour-step" data-action="summarize">
+          <div class="tour-step-num">2</div>
+          <div class="tour-step-body">
+            <div class="tour-step-title">Summarize a link</div>
+            <div class="tour-step-desc">Paste any article or blog URL. Gemini reads the full page and saves a clean summary as a note with auto-suggested tags.</div>
+            <button class="tour-step-action" data-action="summarize">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/></svg>
+              Try link summarizer
+            </button>
+          </div>
+        </div>
+        <div class="tour-step" data-action="chat">
+          <div class="tour-step-num">3</div>
+          <div class="tour-step-body">
+            <div class="tour-step-title">Ask your notebook anything</div>
+            <div class="tour-step-desc">Once you've got a few notes, type in the search bar and press <span class="kbd">⌘ Enter</span> to chat with an AI that knows your notes.</div>
+            <button class="tour-step-action" data-action="chat">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2z"/></svg>
+              Ask a question
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tour-footer">
+        AI features need a free Gemini key — <a id="tourSettings">add one in Settings</a>.
+      </div>
+    </div>`;
+}
+
+function bindTour() {
+  document.querySelectorAll('.tour-step-action, .tour-step').forEach(el => {
+    el.addEventListener('click', e => {
+      const action = el.dataset.action;
+      if (!action) return;
+      e.stopPropagation();
+      if (action === 'new-note') createNote();
+      else if (action === 'summarize') openLinkModal();
+      else if (action === 'chat') {
+        if (!settings.apiKey) openSettings('Add a Gemini API key to chat with your notebook.', 'ai');
+        else openChat('');
+      }
+    });
+  });
+  const ts = document.getElementById('tourSettings');
+  if (ts) ts.addEventListener('click', () => openSettings(null, 'ai'));
+}
+
+function togglePin(id) {
+  const note = getNote(id);
+  if (!note) return;
+  note.pinned = !note.pinned;
+  note.updated = Date.now();
+  persist();
+  toast(note.pinned ? 'Pinned' : 'Unpinned');
+  renderList();
+}
+
+function persistViewMode() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    s.viewMode = state.viewMode;
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  } catch (e) {}
+}
+
+function noteRowHtml(note) {
+  const title = note.title?.trim();
+  const snippet = stripHtml(note.content).trim().slice(0, 160);
+  const tagsHtml = (note.tags || []).slice(0, 2).map(t => `<span class="pill">${escapeHtml(t)}</span>`).join('');
+  return `
+    <div class="note-row" data-id="${note.id}" title="${absoluteDate(note.updated)}">
+      <div class="pin-slot">
+        ${note.pinned ? '<svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>' : ''}
+      </div>
+      <div class="row-main">
+        <div class="row-title ${title ? '' : 'empty'}">${title ? escapeHtml(title) : 'Untitled'}</div>
+        <div class="row-snippet">${snippet ? escapeHtml(snippet) : '<em>No content</em>'}</div>
+      </div>
+      <div class="row-tags">${tagsHtml}</div>
+      <div class="row-date">${timeAgo(note.updated)}</div>
+    </div>`;
 }
 
 function noteCardHtml(note) {
@@ -2315,22 +2880,41 @@ function noteCardHtml(note) {
   const snippet = stripHtml(note.content).trim().slice(0, 200);
   const tagsHtml = (note.tags || []).slice(0, 3).map(t => `<span class="pill">${escapeHtml(t)}</span>`).join('');
   const moreTags = (note.tags || []).length > 3 ? `<span class="pill" style="background:transparent; color:var(--muted)">+${note.tags.length - 3}</span>` : '';
-  const taskCount = (note.tasks || []).length;
+  const tasks = note.tasks || [];
+  const taskCount = tasks.length;
+  const doneCount = tasks.filter(t => t.done).length;
   const attachCount = (note.attachments || []).length;
   let icons = '';
   if (attachCount) icons += `<span title="${attachCount} attachment${attachCount>1?'s':''}"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></span>`;
-  if (taskCount) icons += `<span title="${taskCount} task${taskCount>1?'s':''}"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>`;
+  let progressHtml = '';
+  if (taskCount) {
+    const pct = Math.round((doneCount / taskCount) * 100);
+    const allDone = doneCount === taskCount;
+    progressHtml = `
+      <div class="task-progress ${allDone ? 'done' : ''}" title="${doneCount} of ${taskCount} tasks done">
+        <span>${doneCount}/${taskCount}</span>
+        <span class="bar"><span class="bar-fill" style="width:${pct}%"></span></span>
+      </div>`;
+  }
+
+  const pinBtn = `
+    <button class="pin-btn ${note.pinned ? 'pinned' : ''}" title="${note.pinned ? 'Unpin note' : 'Pin note'}">
+      ${note.pinned
+        ? '<svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>'
+        : '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>'}
+    </button>`;
 
   return `
-    <div class="note-card" data-id="${note.id}">
+    <div class="note-card ${note.pinned ? 'pinned' : ''}" data-id="${note.id}">
+      ${pinBtn}
       <div class="note-card-title ${title ? '' : 'empty'}">${title ? escapeHtml(title) : 'Untitled'}</div>
       <div class="note-card-snippet ${snippet ? '' : 'empty'}">${snippet ? escapeHtml(snippet) : 'No content'}</div>
       <div class="note-card-meta">
         <div class="note-card-tags">${tagsHtml}${moreTags}</div>
-        <div class="note-card-icons">${icons}</div>
+        <div class="note-card-icons">${icons}${progressHtml}</div>
       </div>
       <div class="note-card-meta">
-        <div class="note-card-date">${timeAgo(note.updated)}</div>
+        <div class="note-card-date" title="${absoluteDate(note.updated)}">${timeAgo(note.updated)}</div>
       </div>
     </div>
   `;
@@ -2379,8 +2963,16 @@ function renderEditor() {
       </button>
 
       <div class="editor-toolbar">
-        <div class="main-meta">${timeAgo(note.created) === 'just now' ? 'Just created' : 'Created ' + timeAgo(note.created)}</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="main-meta" title="${absoluteDate(note.created)}">${timeAgo(note.created) === 'just now' ? 'Just created' : 'Created ' + timeAgo(note.created)}</div>
+          <span class="autosave-indicator" id="autosaveIndicator"><span class="dot"></span> Saved</span>
+        </div>
         <div class="editor-actions">
+          <button class="icon-btn ${note.pinned ? '' : ''}" id="pinNote" title="${note.pinned ? 'Unpin note' : 'Pin note'}" style="${note.pinned ? 'color:var(--accent);' : ''}">
+            ${note.pinned
+              ? '<svg fill="currentColor" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>'
+              : '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>'}
+          </button>
           <button class="icon-btn" id="captureInEditor" title="Capture screen">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -2487,13 +3079,28 @@ function bindEditor(note) {
     render();
   });
 
+  // pin
+  document.getElementById('pinNote').addEventListener('click', () => {
+    togglePin(note.id);
+    renderEditor();
+  });
+
   // title
   const titleEl = document.getElementById('editorTitle');
-  titleEl.addEventListener('input', e => updateActiveNote({ title: e.target.value }));
+  titleEl.addEventListener('input', e => {
+    updateActiveNote({ title: e.target.value });
+    flashAutosave();
+    scheduleAutoSuggestTopics(note.id);
+  });
 
   // content
   const contentEl = document.getElementById('editorContent');
-  contentEl.addEventListener('input', e => updateActiveNote({ content: e.target.innerHTML }));
+  contentEl.addEventListener('input', e => {
+    updateActiveNote({ content: e.target.innerHTML });
+    flashAutosave();
+    extractHashtagsFromContent(note.id);
+    scheduleAutoSuggestTopics(note.id);
+  });
   contentEl.addEventListener('paste', e => {
     const text = e.clipboardData?.getData('text/plain') || '';
     const trimmed = text.trim();
@@ -3100,6 +3707,120 @@ function renderMarkdown(src) {
   return s;
 }
 
+// ---------- AUTOSAVE INDICATOR ----------
+let autosaveTimer = null;
+function flashAutosave() {
+  const el = document.getElementById('autosaveIndicator');
+  if (!el) return;
+  el.classList.add('show');
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => el.classList.remove('show'), 1500);
+}
+
+// ---------- HASHTAG EXTRACTION ----------
+function extractHashtagsFromContent(noteId) {
+  const note = getNote(noteId);
+  if (!note) return;
+  const plain = stripHtml(note.content || '');
+  // Match #word patterns (letters, digits, dashes, underscores)
+  const matches = plain.match(/#[a-zA-Z0-9_\-]{2,30}/g) || [];
+  if (matches.length === 0) return;
+  const existing = new Set((note.tags || []).map(t => t.toLowerCase()));
+  const newTags = [];
+  for (const m of matches) {
+    const tag = m.slice(1); // strip #
+    if (!existing.has(tag.toLowerCase())) {
+      existing.add(tag.toLowerCase());
+      newTags.push(tag);
+    }
+  }
+  if (newTags.length > 0) {
+    updateActiveNote({ tags: [...(note.tags || []), ...newTags] });
+    toast(newTags.length === 1 ? `#${newTags[0]} added as tag` : `${newTags.length} hashtags added`);
+    // Refresh just the tags row, not the whole editor (which would lose focus)
+    const tagsEl = document.getElementById('editorTags');
+    if (tagsEl) {
+      const n = getNote(noteId);
+      const tagsHtml = (n.tags || []).map(tag => `
+        <span class="editor-tag">
+          ${escapeHtml(tag)}
+          <button class="tag-remove-btn" data-tag="${escapeHtml(tag)}" aria-label="Remove tag">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6"/></svg>
+          </button>
+        </span>
+      `).join('');
+      tagsEl.innerHTML = tagsHtml + `
+        <div class="tag-input-wrap">
+          <input type="text" class="tag-input" id="tagInput" placeholder="+ add tag" autocomplete="off" />
+          <div class="tag-suggest" id="tagSuggest"></div>
+        </div>`;
+      // Rebind tag remove buttons
+      tagsEl.querySelectorAll('.tag-remove-btn').forEach(el => {
+        el.addEventListener('click', () => {
+          const tag = el.dataset.tag;
+          const tags = (getNote(noteId).tags || []).filter(t => t !== tag);
+          updateActiveNote({ tags });
+          renderEditor();
+        });
+      });
+    }
+  }
+}
+
+// ---------- AUTO TOPIC SUGGESTIONS (on typing) ----------
+let autoSuggestTimer = null;
+function scheduleAutoSuggestTopics(noteId) {
+  clearTimeout(autoSuggestTimer);
+  autoSuggestTimer = setTimeout(() => {
+    const note = getNote(noteId);
+    if (!note) return;
+    if (note.autoSuggested) return; // only once per note
+    if ((note.tags || []).length > 0) return; // already has tags
+    if (!settings.apiKey) return; // silent no-op if no key
+    const content = stripHtml(note.content || '').trim();
+    const title = (note.title || '').trim();
+    const totalLen = title.length + content.length;
+    if (totalLen < 100) return;
+    note.autoSuggested = true;
+    persistDebounced();
+    suggestTopics(noteId);
+  }, 3500);
+}
+
+// ---------- NOTE HOVER PREVIEW ----------
+let notePreviewEl = null;
+function showNotePreview(noteId, event) {
+  const note = getNote(noteId);
+  if (!note) return;
+  hideNotePreview();
+  const el = document.createElement('div');
+  el.className = 'note-preview';
+  const title = note.title?.trim() || 'Untitled';
+  const body = stripHtml(note.content || '').slice(0, 500).trim() || '(no content)';
+  el.innerHTML = `
+    <div class="preview-title">${escapeHtml(title)}</div>
+    <div class="preview-body">${escapeHtml(body)}</div>
+    <div class="preview-meta">${absoluteDate(note.updated)}${(note.tags || []).length ? ' · ' + note.tags.slice(0, 4).map(t => escapeHtml(t)).join(', ') : ''}</div>
+  `;
+  document.body.appendChild(el);
+  notePreviewEl = el;
+
+  // Position near the mouse, but keep on screen
+  const rect = el.getBoundingClientRect();
+  const mx = event.clientX;
+  const my = event.clientY;
+  const pad = 14;
+  let left = mx + pad;
+  let top = my + pad;
+  if (left + rect.width > window.innerWidth - 10) left = mx - rect.width - pad;
+  if (top + rect.height > window.innerHeight - 10) top = my - rect.height - pad;
+  el.style.left = Math.max(10, left) + 'px';
+  el.style.top = Math.max(10, top) + 'px';
+}
+function hideNotePreview() {
+  if (notePreviewEl) { notePreviewEl.remove(); notePreviewEl = null; }
+}
+
 // ---------- TOPIC SUGGESTIONS ----------
 let topicSuggestAbort = null;
 
@@ -3702,12 +4423,26 @@ document.getElementById('linkModal').addEventListener('click', e => {
 document.getElementById('searchInput').addEventListener('input', e => {
   state.searchQuery = e.target.value;
   state.activeNoteId = null;
+  // Toggle clear button visibility
+  const clearBtn = document.getElementById('searchClear');
+  if (clearBtn) clearBtn.classList.toggle('show', !!e.target.value);
   if (state.view === 'chat') {
     // don't reroute to list while in chat
     return;
   }
   state.view = 'list';
   renderList();
+});
+document.getElementById('searchClear').addEventListener('click', () => {
+  const inp = document.getElementById('searchInput');
+  inp.value = '';
+  state.searchQuery = '';
+  document.getElementById('searchClear').classList.remove('show');
+  if (state.view !== 'chat') {
+    state.view = 'list';
+    renderList();
+  }
+  inp.focus();
 });
 document.getElementById('searchInput').addEventListener('keydown', e => {
   const meta = e.metaKey || e.ctrlKey;
@@ -3822,26 +4557,17 @@ document.getElementById('loginEmail').addEventListener('keydown', e => {
   }
 });
 
-document.getElementById('signOutBtn').addEventListener('click', signOut);
+document.getElementById('signOutBtn').addEventListener('click', () => {
+  confirmDialog({
+    title: 'Sign out?',
+    text: 'Your notes stay saved in this browser. Sign back in with the same email anytime.',
+    okText: 'Sign out',
+    onOk: signOut
+  });
+});
 
 function seedIfEmpty() {
-  if (state.notes.length === 0) {
-    state.notes.push({
-      id: uid(),
-      title: 'Welcome to Parchment',
-      content: '<p>This is your notebook. A few quick things:</p><ul><li>Press <code>⌘N</code> (or <code>Ctrl+N</code>) to start a new note.</li><li>Click <strong>Capture screen</strong> to grab a screenshot — it attaches right to your active note.</li><li>Click <strong>Record voice</strong> to dictate; sentences become tasks automatically.</li><li>Click <strong>Summarize a link</strong> (or paste any URL into a note) to save a clean AI summary as a note.</li><li>Type a question in the search bar and click the ✨ icon (or press <code>⌘ Enter</code>) to ask the AI assistant about your notes.</li><li>Tag notes (<em>Topic</em>, <em>Meeting</em>, <em>Idea</em>, anything) to filter from the sidebar.</li><li>Everything saves to your browser. Use <strong>Export all</strong> to back up.</li></ul><p><strong>Heads up:</strong> AI features need a free Gemini API key — open <strong>Settings</strong> in the sidebar to add one. Get a key at <em>aistudio.google.com/apikey</em>.</p><p>Delete this note whenever you\'re ready.</p>',
-      tags: ['Topic'],
-      attachments: [],
-      tasks: [
-        { text: 'Add Gemini API key in Settings', done: false },
-        { text: 'Try summarizing a link', done: false },
-        { text: 'Ask the AI assistant a question about your notes', done: false },
-      ],
-      created: Date.now(),
-      updated: Date.now(),
-    });
-    persist();
-  }
+  // No-op: first-run UX is handled by the interactive tour in renderList()
 }
 
 // ---------- INIT ----------
