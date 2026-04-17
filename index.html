@@ -1366,6 +1366,111 @@
   }
   .paste-detect .dismiss:hover { background: rgba(255,255,255,0.1); color: #fff; }
 
+  /* ========== LOGIN SCREEN ========== */
+  .login-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    background-image:
+      radial-gradient(at 30% 20%, rgba(184, 137, 92, 0.06) 0px, transparent 50%),
+      radial-gradient(at 70% 80%, rgba(184, 137, 92, 0.04) 0px, transparent 50%);
+  }
+  .login-screen.hidden { display: none; }
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px 36px 36px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: var(--shadow-lg);
+  }
+  .login-brand {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .login-brand .mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .login-brand .sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+  .login-error {
+    font-size: 12px;
+    color: var(--danger);
+    text-align: center;
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+  .login-toggle {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .login-toggle a {
+    color: var(--accent-deep);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft);
+    text-underline-offset: 2px;
+  }
+  .login-toggle a:hover { text-decoration-color: var(--accent); }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 4px;
+  }
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  .user-email {
+    font-size: 12px;
+    color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .user-signout {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 3px 8px;
+    border-radius: 4px;
+    transition: color 0.12s, background 0.12s;
+    flex-shrink: 0;
+  }
+  .user-signout:hover { color: var(--danger); background: rgba(168, 84, 59, 0.08); }
+
   /* ========== SETTINGS TABS ========== */
   .settings-tabs {
     display: flex;
@@ -1472,6 +1577,29 @@
 </head>
 <body>
 
+<!-- ====== LOGIN SCREEN ====== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="mark"><em>Parchment</em></div>
+      <div class="sub">notebook</div>
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <div class="form-group">
+      <label class="form-label" for="loginEmail">Email</label>
+      <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="loginPassword">Password</label>
+      <input type="password" class="form-input" id="loginPassword" placeholder="Your password" autocomplete="current-password" />
+    </div>
+    <button class="btn btn-primary" id="loginSubmit" style="width:100%; justify-content:center; padding:11px 0; margin-top:6px;">Sign in</button>
+    <div class="login-toggle">
+      <span id="loginToggleText">Don't have an account?</span> <a id="loginToggleLink">Create one</a>
+    </div>
+  </div>
+</div>
+
 <div id="app">
   <!-- ====== SIDEBAR ====== -->
   <aside class="sidebar">
@@ -1520,6 +1648,11 @@
     </div>
 
     <div class="sidebar-footer">
+      <div class="user-profile" id="userProfile" style="display:none;">
+        <div class="user-avatar" id="userAvatar"></div>
+        <span class="user-email" id="userEmail"></span>
+        <button class="user-signout" id="signOutBtn">Sign out</button>
+      </div>
       <button class="btn" id="exportBtn">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
         Export all
@@ -1604,14 +1737,39 @@
     <div class="sub">Configure integrations & preferences</div>
 
     <div class="settings-tabs" id="settingsTabs">
-      <button class="settings-tab active" data-tab="ai">AI / Gemini</button>
+      <button class="settings-tab active" data-tab="account">Account</button>
+      <button class="settings-tab" data-tab="ai">AI / Gemini</button>
       <button class="settings-tab" data-tab="gmail">Gmail</button>
       <button class="settings-tab" data-tab="calendar">Calendar</button>
       <button class="settings-tab" data-tab="deploy">Deploy</button>
     </div>
 
+    <!-- ACCOUNT TAB -->
+    <div class="settings-panel active" id="settingsPanel-account">
+      <div class="form-group">
+        <label class="form-label">Current email</label>
+        <div style="font-size:14px; color:var(--ink); padding:10px 12px; background:var(--bg-warm); border-radius:var(--radius-sm); border:1px solid var(--border-soft); font-family:var(--mono); font-size:13px;" id="accountCurrentEmail"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="accountNewEmail">New email <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+        <input type="email" class="form-input" id="accountNewEmail" placeholder="Leave blank to keep current" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="accountNewPassword">New password <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+        <input type="password" class="form-input" id="accountNewPassword" placeholder="Leave blank to keep current" autocomplete="new-password" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="accountCurrentPassword">Current password <span style="color:var(--muted); font-weight:400;">(required to save changes)</span></label>
+        <input type="password" class="form-input" id="accountCurrentPassword" placeholder="Confirm your current password" autocomplete="current-password" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <span class="form-status" id="accountStatus" style="display:none;"><span class="status-dot"></span><span class="status-text"></span></span>
+        <button class="btn btn-primary" id="accountSaveBtn" style="width:auto; padding:9px 18px; justify-content:center;">Update account</button>
+      </div>
+    </div>
+
     <!-- AI TAB -->
-    <div class="settings-panel active" id="settingsPanel-ai">
+    <div class="settings-panel" id="settingsPanel-ai">
       <div class="form-group">
         <label class="form-label" for="apiKeyInput">Gemini API key</label>
         <input type="password" class="form-input mono" id="apiKeyInput" placeholder="AIzaSy…" autocomplete="off" spellcheck="false" />
@@ -1751,9 +1909,16 @@
 ============================================================ */
 
 // ---------- STATE ----------
-const STORAGE_KEY = 'parchment.notebook.v1';
 const SETTINGS_KEY = 'parchment.settings.v1';
+const AUTH_KEY = 'parchment.auth.v1';
+const ACCOUNTS_KEY = 'parchment.accounts.v1';
 const PRESET_TAGS = ['Topic', 'Meeting', 'Idea', 'Task', 'Personal', 'Work', 'Link'];
+
+let auth = { email: '', loggedIn: false };
+
+function storageKeyForUser() {
+  return 'parchment.notebook.' + (auth.email || 'anonymous');
+}
 
 let state = {
   notes: [],
@@ -1790,10 +1955,12 @@ let pasteToastEl = null;
 // ---------- PERSISTENCE ----------
 function load() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKeyForUser());
     if (raw) {
       const data = JSON.parse(raw);
       state.notes = data.notes || [];
+    } else {
+      state.notes = [];
     }
   } catch (e) {
     console.error('Failed to load notes', e);
@@ -1802,7 +1969,7 @@ function load() {
 
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ notes: state.notes }));
+    localStorage.setItem(storageKeyForUser(), JSON.stringify({ notes: state.notes }));
   } catch (e) {
     console.error('Failed to save', e);
     if (e.name === 'QuotaExceededError') {
@@ -1842,6 +2009,101 @@ function updateAiStatusDot() {
   } else {
     dot.style.background = 'var(--muted-2)';
     dot.title = 'AI not configured — open Settings';
+  }
+}
+
+// ---------- AUTH ----------
+async function hashPassword(password) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(password);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getAccounts() {
+  try {
+    return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '{}');
+  } catch (e) { return {}; }
+}
+
+function saveAccounts(accounts) {
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+}
+
+function loadAuth() {
+  try {
+    const raw = localStorage.getItem(AUTH_KEY);
+    if (raw) Object.assign(auth, JSON.parse(raw));
+  } catch (e) { /* ignore */ }
+}
+
+function persistAuth() {
+  localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+}
+
+async function signUp(email, password) {
+  email = email.trim().toLowerCase();
+  if (!email || !email.includes('@')) throw new Error('Enter a valid email');
+  if (password.length < 4) throw new Error('Password must be at least 4 characters');
+  const accounts = getAccounts();
+  if (accounts[email]) throw new Error('Account already exists — sign in instead');
+  accounts[email] = await hashPassword(password);
+  saveAccounts(accounts);
+  auth.email = email;
+  auth.loggedIn = true;
+  persistAuth();
+}
+
+async function signIn(email, password) {
+  email = email.trim().toLowerCase();
+  if (!email) throw new Error('Enter your email');
+  if (!password) throw new Error('Enter your password');
+  const accounts = getAccounts();
+  if (!accounts[email]) throw new Error('No account found — create one first');
+  const hash = await hashPassword(password);
+  if (accounts[email] !== hash) throw new Error('Wrong password');
+  auth.email = email;
+  auth.loggedIn = true;
+  persistAuth();
+}
+
+function signOut() {
+  auth.email = '';
+  auth.loggedIn = false;
+  persistAuth();
+  state.notes = [];
+  state.activeNoteId = null;
+  state.activeTag = null;
+  state.searchQuery = '';
+  state.view = 'list';
+  showLoginScreen();
+}
+
+function showLoginScreen() {
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+  document.getElementById('loginError').textContent = '';
+  setTimeout(() => document.getElementById('loginEmail').focus(), 50);
+}
+
+function hideLoginScreen() {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('app').style.display = '';
+}
+
+function updateUserProfile() {
+  const profile = document.getElementById('userProfile');
+  const avatar = document.getElementById('userAvatar');
+  const emailEl = document.getElementById('userEmail');
+  if (auth.loggedIn && auth.email) {
+    profile.style.display = 'flex';
+    avatar.textContent = auth.email.charAt(0);
+    emailEl.textContent = auth.email;
+  } else {
+    profile.style.display = 'none';
   }
 }
 
@@ -2941,6 +3203,12 @@ ${existingTags ? 'Already tagged: ' + existingTags + ' (suggest different ones)'
 // ---------- SETTINGS UI ----------
 function openSettings(reason, tab) {
   const modal = document.getElementById('settingsModal');
+  // populate account fields
+  document.getElementById('accountCurrentEmail').textContent = auth.email || '—';
+  document.getElementById('accountNewEmail').value = '';
+  document.getElementById('accountNewPassword').value = '';
+  document.getElementById('accountCurrentPassword').value = '';
+  hideStatus('accountStatus');
   // populate AI fields
   document.getElementById('apiKeyInput').value = settings.apiKey || '';
   document.getElementById('modelSelect').value = settings.model;
@@ -2952,10 +3220,9 @@ function openSettings(reason, tab) {
   // update integration status indicators
   updateIntegrationStatuses();
   modal.classList.add('show');
-  switchSettingsTab(tab || 'ai');
+  switchSettingsTab(tab || 'account');
   if (reason) showStatus('settingsStatus', reason, true);
   else hideStatus('settingsStatus');
-  setTimeout(() => document.getElementById('apiKeyInput').focus(), 50);
 }
 
 function switchSettingsTab(tabName) {
@@ -3341,6 +3608,62 @@ document.getElementById('settingsTabs').addEventListener('click', e => {
   if (tab) switchSettingsTab(tab.dataset.tab);
 });
 
+// account update
+document.getElementById('accountSaveBtn').addEventListener('click', async () => {
+  const newEmail = document.getElementById('accountNewEmail').value.trim().toLowerCase();
+  const newPassword = document.getElementById('accountNewPassword').value;
+  const currentPassword = document.getElementById('accountCurrentPassword').value;
+
+  if (!newEmail && !newPassword) {
+    showStatus('accountStatus', 'Nothing to update', true);
+    return;
+  }
+  if (!currentPassword) {
+    showStatus('accountStatus', 'Enter your current password to confirm', true);
+    return;
+  }
+
+  const accounts = getAccounts();
+  const currentHash = await hashPassword(currentPassword);
+  if (accounts[auth.email] !== currentHash) {
+    showStatus('accountStatus', 'Current password is incorrect', true);
+    return;
+  }
+
+  if (newEmail && newEmail !== auth.email) {
+    if (!newEmail.includes('@')) {
+      showStatus('accountStatus', 'Enter a valid email', true);
+      return;
+    }
+    if (accounts[newEmail]) {
+      showStatus('accountStatus', 'That email is already taken', true);
+      return;
+    }
+    // Migrate notes to new email key
+    const oldKey = storageKeyForUser();
+    const notesData = localStorage.getItem(oldKey);
+    accounts[newEmail] = newPassword ? await hashPassword(newPassword) : accounts[auth.email];
+    delete accounts[auth.email];
+    saveAccounts(accounts);
+    auth.email = newEmail;
+    persistAuth();
+    // Move notes to new key
+    localStorage.setItem(storageKeyForUser(), notesData || '{"notes":[]}');
+    localStorage.removeItem(oldKey);
+  } else if (newPassword) {
+    accounts[auth.email] = await hashPassword(newPassword);
+    saveAccounts(accounts);
+  }
+
+  updateUserProfile();
+  document.getElementById('accountCurrentEmail').textContent = auth.email;
+  document.getElementById('accountNewEmail').value = '';
+  document.getElementById('accountNewPassword').value = '';
+  document.getElementById('accountCurrentPassword').value = '';
+  showStatus('accountStatus', 'Account updated');
+  setTimeout(() => hideStatus('accountStatus'), 2500);
+});
+
 // link modal handlers
 document.getElementById('linkCancel').addEventListener('click', () => {
   document.getElementById('linkModal').classList.remove('show');
@@ -3451,31 +3774,90 @@ document.addEventListener('drop', e => {
   }
 });
 
+// ---------- LOGIN UI ----------
+let loginMode = 'signin'; // 'signin' | 'signup'
+
+document.getElementById('loginToggleLink').addEventListener('click', () => {
+  loginMode = loginMode === 'signin' ? 'signup' : 'signin';
+  document.getElementById('loginSubmit').textContent = loginMode === 'signin' ? 'Sign in' : 'Create account';
+  document.getElementById('loginToggleText').textContent = loginMode === 'signin' ? "Don't have an account?" : 'Already have an account?';
+  document.getElementById('loginToggleLink').textContent = loginMode === 'signin' ? 'Create one' : 'Sign in';
+  document.getElementById('loginError').textContent = '';
+});
+
+document.getElementById('loginSubmit').addEventListener('click', async () => {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const errorEl = document.getElementById('loginError');
+  errorEl.textContent = '';
+  try {
+    if (loginMode === 'signup') {
+      await signUp(email, password);
+    } else {
+      await signIn(email, password);
+    }
+    // Success — load user data and show app
+    hideLoginScreen();
+    load();
+    loadSettings();
+    updateAiStatusDot();
+    updateUserProfile();
+    seedIfEmpty();
+    render();
+  } catch (err) {
+    errorEl.textContent = err.message;
+  }
+});
+
+document.getElementById('loginPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('loginSubmit').click();
+  }
+});
+document.getElementById('loginEmail').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('loginPassword').focus();
+  }
+});
+
+document.getElementById('signOutBtn').addEventListener('click', signOut);
+
+function seedIfEmpty() {
+  if (state.notes.length === 0) {
+    state.notes.push({
+      id: uid(),
+      title: 'Welcome to Parchment',
+      content: '<p>This is your notebook. A few quick things:</p><ul><li>Press <code>⌘N</code> (or <code>Ctrl+N</code>) to start a new note.</li><li>Click <strong>Capture screen</strong> to grab a screenshot — it attaches right to your active note.</li><li>Click <strong>Record voice</strong> to dictate; sentences become tasks automatically.</li><li>Click <strong>Summarize a link</strong> (or paste any URL into a note) to save a clean AI summary as a note.</li><li>Type a question in the search bar and click the ✨ icon (or press <code>⌘ Enter</code>) to ask the AI assistant about your notes.</li><li>Tag notes (<em>Topic</em>, <em>Meeting</em>, <em>Idea</em>, anything) to filter from the sidebar.</li><li>Everything saves to your browser. Use <strong>Export all</strong> to back up.</li></ul><p><strong>Heads up:</strong> AI features need a free Gemini API key — open <strong>Settings</strong> in the sidebar to add one. Get a key at <em>aistudio.google.com/apikey</em>.</p><p>Delete this note whenever you\'re ready.</p>',
+      tags: ['Topic'],
+      attachments: [],
+      tasks: [
+        { text: 'Add Gemini API key in Settings', done: false },
+        { text: 'Try summarizing a link', done: false },
+        { text: 'Ask the AI assistant a question about your notes', done: false },
+      ],
+      created: Date.now(),
+      updated: Date.now(),
+    });
+    persist();
+  }
+}
+
 // ---------- INIT ----------
-load();
+loadAuth();
 loadSettings();
 updateAiStatusDot();
 
-// First-run seed
-if (state.notes.length === 0) {
-  state.notes.push({
-    id: uid(),
-    title: 'Welcome to Parchment',
-    content: '<p>This is your notebook. A few quick things:</p><ul><li>Press <code>⌘N</code> (or <code>Ctrl+N</code>) to start a new note.</li><li>Click <strong>Capture screen</strong> to grab a screenshot — it attaches right to your active note.</li><li>Click <strong>Record voice</strong> to dictate; sentences become tasks automatically.</li><li>Click <strong>Summarize a link</strong> (or paste any URL into a note) to save a clean AI summary as a note.</li><li>Type a question in the search bar and click the ✨ icon (or press <code>⌘ Enter</code>) to ask the AI assistant about your notes.</li><li>Tag notes (<em>Topic</em>, <em>Meeting</em>, <em>Idea</em>, anything) to filter from the sidebar.</li><li>Everything saves to your browser. Use <strong>Export all</strong> to back up.</li></ul><p><strong>Heads up:</strong> AI features need a free Gemini API key — open <strong>Settings</strong> in the sidebar to add one. Get a key at <em>aistudio.google.com/apikey</em>.</p><p>Delete this note whenever you\'re ready.</p>',
-    tags: ['Topic'],
-    attachments: [],
-    tasks: [
-      { text: 'Add Gemini API key in Settings', done: false },
-      { text: 'Try summarizing a link', done: false },
-      { text: 'Ask the AI assistant a question about your notes', done: false },
-    ],
-    created: Date.now(),
-    updated: Date.now(),
-  });
-  persist();
+if (auth.loggedIn && auth.email) {
+  hideLoginScreen();
+  load();
+  updateUserProfile();
+  seedIfEmpty();
+  render();
+} else {
+  showLoginScreen();
 }
-
-render();
 </script>
 
 </body>
